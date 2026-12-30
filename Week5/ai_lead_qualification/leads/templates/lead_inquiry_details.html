@@ -1,0 +1,43 @@
+{% extends "master.html" %} {% block title %} Lead #{{ inquiry.inquiry_id }} Inquiry {%endblock%} {% block content %}
+<div class="container-fluid text-center p-3 bg-info">
+    <h1 class="display-1" style="color: #cc5500">Lead Inquiry Details</h1>
+</div>
+
+    <!-- Displays analysis here -->
+<div class="card mt-4">
+    <div class="card-body">
+        <h3 class="card-title">Prospect's Infomation</h3>
+        <p>Contact: {{ inquiry.contact.name }}</p>
+        <p>Company Name: {{ inquiry.contact.company_name}}
+        <p>email: {{ inquiry.contact.email }}</p>
+        <p>Phone: {{ inquiry.contact.phone }}</p>
+        <p>Preferred Contact Method: {{ inquiry.contact.preferred_contact_method }}</p>
+    </div>
+</div>
+<div class="card mt-3">
+    <div class="card-body">
+        <h3 class="card-title">Original Inquiry</h3>
+        <p>Inquiry ID {{ inquiry.inquiry_id }}</p>
+        <p>Submitted: {{ inquiry.submission_date }}</p>
+        <p>Service interest: {{ inquiry.service_interest }}</p>
+        <p>Request Description: {{ inquiry.request_description }}
+        <p>Budget: {{ inquiry.estimated_budget }}</p>
+        <p>Timeframe: {{ inquiry.implementation_timeframe }}</p>
+    </div>
+</div>
+<div class="card mt-3">
+    <div class="card-body">
+        {% for analysis in analyses %}
+            <h3 class="card-title">AI's Analysis</h3>
+            <p>Analysis's ID #{{ analysis.analysis_id}}
+            <p>Interest Level: {{ analysis.interest_level }}</p>
+            <p>Urgency: {{ analysis.urgency }}</p>
+            <p>Service Fit: {{ analysis.service_fit}}</p>
+            <p>Recommended Follow-Up: {{ analysis.follow_up_recommendation }}</p>
+            <p>Date of Analysis: {{ analysis.analysis_date }}</p>
+        {% empty %}
+            <p>No analyses available</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

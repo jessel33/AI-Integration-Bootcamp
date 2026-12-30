@@ -698,3 +698,214 @@ Render `lead_inquiry_detail.html` with these context variables:
 This is a read-only operation. No OpenAI API request is needed.
 
 We'll add the button for requesting a new AI analysis afterward.
+
+Excellent questions, Jesse! You're thinking like an application designer, not
+just a programmer.
+
+## **1. Analyze Lead endpoint**
+
+`analyze_lead` is not a display page. It's a processing endpoint.
+
+When the user clicks Analyze Lead, it runs the AI workflow, saves the results
+and redirects back to the inquiry detail page.
+
+## **2. Recommended user experience**
+
+I suggest making `main.html` our sales dashboard rather than using a dropdown.
+
+## **Lead Management Dashboard**
+
+New Contact
+
+New Inquiry
+
+Example inquiry list
+
+**ABC Manufacturing**
+
+John Smith — AI-powered customer support
+
+Dec. 25, 2026
+
+View Details&#x20;
+
+**Inquiry #1 details**
+
+- Prospect information
+- Original inquiry
+- AI analysis history
+
+    Analyze Lead
+
+Generate analysis → Save → Return to details
+
+This is much more intuitive and scalable than requiring sales personnel to
+remember inquiry IDs or navigate a long dropdown list.
+
+We can add search and filtering later.
+
+My recommendation is to turn `main.html` into our lead dashboard. That would
+make an excellent addition to this portfolio project.
+
+Aye, aye, partner! 🫡
+
+## **Step 25 — Sales dashboard**
+
+First, create a new repository function named `get_all_lead_inquiries()`.
+
+It should:
+
+- Retrieve all `LeadInquiry` records.
+- Order them by `submission_date`, newest first.
+- Return the QuerySet.
+
+I also recommend using `.select_related("contact")` to retrieve the associated
+contact information in the same database query.
+
+This avoids unnecessary database queries when displaying multiple prospects on
+our dashboard.
+
+Once that's complete, we'll update the `main()` view.
+
+Excellent work, partner! You're referring to a **reverse foreign key
+relationship**.
+
+Django automatically creates a reverse relationship for us.
+
+```plaintext
+LeadInquiry (1)
+      ↑ ForeignKey
+LeadAnalysis (Many)
+```
+
+### **Accessing the related records**
+
+```python
+inquiry.leadanalysis_set.all()
+```
+
+### **Retrieving the most recent analysis**
+
+```python
+inquiry.leadanalysis_set.order_by("-analysis_date").first()
+```
+
+### **When to use double underscores**
+
+Double underscores are used when traversing relationships within ORM queries:
+
+```python
+LeadInquiry.objects.filter(leadanalysis__urgency="High")
+```
+
+**The distinction:**
+
+- `_set` — Access related objects from a model instance.
+- `__` — Traverse relationships within ORM queries.
+
+I'm assuming you'd like to display the most recent AI qualification results
+alongside each inquiry on our sales dashboard. That would be a worthwhile
+addition!
+
+You're not mistaken, partner! The latest follow-up recommendation would be very
+useful to the sales team.
+
+The problem with your code is that one inquiry can have multiple analyses.
+Django cannot automatically determine which analysis you want.
+
+In Python, we could retrieve the latest one using:
+
+```python
+inquiry.leadanalysis_set.order_by("-analysis_date").first()
+```
+
+However, Django templates cannot pass arguments to `order_by()`.
+
+## **My recommendation**
+
+Let's modify `get_all_lead_inquiries()` so that it retrieves the latest
+follow-up recommendation for each inquiry using Django's `Subquery` and
+`OuterRef`.
+
+Then your template can simply display:
+
+```django
+<td>{{ inquiry.latest_recommendation|default:"Not analyzed" }}</td>
+```
+
+This introduces another useful ORM pattern while avoiding a separate database
+query for every inquiry on the dashboard.
+
+Let's do it, partner!
+
+## **Subquery and OuterRef**
+
+A `Subquery` allows us to embed one database query inside another. `OuterRef`
+references a field from the outer query.
+
+Imagine an Order model with multiple associated Shipment records.
+
+```python
+from django.db.models import OuterRef, Subquery
+
+latest_shipment = Shipment.objects.filter(
+    order_id=OuterRef("pk")
+).order_by("-created_at").values("status")[:1]
+
+orders = Order.objects.annotate(
+    latest_status=Subquery(latest_shipment)
+)
+```
+
+Each order now has an additional attribute called `latest_status`.
+
+| Operation                 | Purpose                                    |
+| ------------------------- | ------------------------------------------ |
+| `OuterRef("pk")`          | References the current order's primary key |
+| `order_by("-created_at")` | Places the newest shipment first           |
+| `values("status")`        | Selects only the desired field             |
+| `[:1]`                    | Limits the result to one record            |
+| `annotate()`              | Adds the result as an attribute            |
+
+## **Your task**
+
+Apply this pattern to `get_all_lead_inquiries()`.
+
+- Inner query: `LeadAnalysis`
+- Outer query: `LeadInquiry`
+- Relationship: `inquiry_id`
+- Ordering: newest analysis first
+- Desired field: `follow_up_recommendation`
+- Annotation name: `latest_recommendation`
+
+Keep your existing `select_related("contact")` and inquiry ordering.
+
+Give it a shot!
+
+A thing of beauty indeed, partner! 😎
+
+Your `{% empty %}` implementation is absolutely correct.
+
+The `colspan="7"` spans all seven columns when no inquiries exist. That's
+exactly what we want.
+
+I caught just one small HTML typo:
+
+```html
+<h2 class="navbar-brand fw-bold display-2">Creation Menu</h3>
+```
+
+The closing tag should be `</h2>`.
+
+## **Dashboard checkpoint**
+
+- ✅ Display all lead inquiries
+- ✅ Retrieve associated contact information
+- ✅ Display latest AI recommendation
+- ✅ Navigate to individual inquiry details
+- ✅ Handle an empty inquiry list
+
+Our next step is connecting the Analyze Lead button on the detail page to our
+POST endpoint.
+
+We're getting very close to completing Week 5!

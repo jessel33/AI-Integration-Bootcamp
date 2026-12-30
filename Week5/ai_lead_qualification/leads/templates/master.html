@@ -12,7 +12,6 @@
 			integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
 			crossorigin="anonymous"
 		/>
-
     </head>
     <body class="bg-secondary">
         <script
@@ -20,21 +19,30 @@
 			integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
 			crossorigin="anonymous"
 		></script>
-		<nav class="navbar navbar-expand-sm bg-dark navbar-dark">
-			<div class="container-fluid">
-				<ul class="navbar-nav">
+		<div class="offcanvas offcanvas-end fade text-bg-dark" id="demo">
+            <div class="offcanvas-header">
+                <button type="button" class="btn p-1 m-5 text-center btn-danger btn-small" data-bs-dismiss="offcanvas">close</button>
+            </div>
+            <div class="offcanvas-body">
+                <ul class="nav flex-column">
 					<li class="nav-item">
-						<a class="nav-link" href="/main">Home</a>
+						<a class="nav-link" href="{% url 'main' %}">Home</a>
 					</li>
 					<li class="nav-item">
-						<a class="nav-link" href="/create_contact">Create Contact</a>
+						<a class="nav-link" href="{% url 'create_contact' %}">Create Contacts Page</a>
 					</li>
 					<li class="nav-item">
-						<a class="nav-link" href="/lead_inquiry">Inquiry Page</a>
+						<a class="nav-link" href="{% url 'create_lead_inquiry' %}">Create Inquiry Page</a>
 					</li>
+					
 				</ul>
 			</div>
-		</nav>
+		</div>
+		<div class="container-fluid mt-3">
+            <button class="btn btn-danger btn-small" type="button" data-bs-toggle="offcanvas" data-bs-target="#demo">
+                LINKS
+            </button>
+        </div>
         {% block content %} {% endblock %}
     </body>
 </html>

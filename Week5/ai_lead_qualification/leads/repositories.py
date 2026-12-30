@@ -1,5 +1,6 @@
 # Repositories.py
 #
+from django.db.models import OuterRef, Subquery
 
 from .models import Contact, LeadAnalysis, LeadInquiry
 
@@ -31,3 +32,13 @@ def get_lead_analyses_by_inquiry_id(inquiry_id):
 
     entries = LeadAnalysis.objects.filter(inquiry_id=inquiry_id).order_by("-analysis_date")
     return entries
+
+def get_all_lead_inquiries():
+
+    latest_analysis = LeadAnalysis.objects.filter(inquiry_id=OuterRef("pk")).order_by("-analysis_date").values("follow_up_recommendation")[:1]
+    
+    all_leads = (
+        LeadInquiry.objects.annotate(latest_recommendation=Subquery(latest_analysis)).select_related("contact").order_by("-submission_date")
+
+    )
+    return all_leads

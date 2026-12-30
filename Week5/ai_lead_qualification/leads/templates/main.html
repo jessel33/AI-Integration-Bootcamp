@@ -1,12 +1,57 @@
-{% extends "master.html" %} {% block title %} Home Page {{ support_ticket.ticket_id }}
-{%endblock%} {% block content %}
+{% extends "master.html" %} {% block title %} AMC ~ SLMD Home Page {%endblock%} {% block content %}
 <div class="container-fluid text-center p-3 bg-info">
-	<h1 class="display-1" style="color: #cc5500">AMC Software LLC</h1>
+	<h1 class="display-1" style="color: #cc5500">Leads Management Dashboard</h1>
 </div>
-<!--div class="container-fluid text-center mt-3">
-	<h2 class="display-3 lead">
-		<a class="link" href="/" style="cursor: progress">Home Page</a>
-		<a class="link" href="/inquiry" style="cursor: progress">Inquiry Page</a>
-	</h2>
-</div>-->
+<nav class="navbar navbar-expand-sm justify-content-center">
+	<div class="container-fluid flex-column">
+		<h2 class="navbar-brand fw-bold display-2">Creation Menu</h2>
+		<div class="collapse navbar-collapse">
+			<ul class="navbar-nav flex-row">
+				<li class="nav-item">
+					<a class="nav-link btn btn-outline-primary" href="{% url 'create_contact' %}">Create a Contact</a>
+				</li>
+				<li class="nav-item">
+					<a class="nav-link btn btn-outline-primary" href="{% url 'create_lead_inquiry' %}">Create a Lead Inquiry</a>
+				</li>
+			</ul>
+		</div>
+	</div>
+</nav>
+<div class="container-fluid mt-3">
+	<h2>Inquiries</h2>
+	<div class="table-responsive">
+		<table class="table table-striped">
+			<thead>
+				<tr>
+					<th>Inquiry ID</th>
+					<th>Company</th>
+					<th>Contact</th>
+					<th>Service Interest</th>
+					<th>Submitted</th>
+					<th>Recommended Action</th>
+					<th>View Details</th>
+				</tr>
+			</thead>
+			<tbody>
+				{% for inquiry in inquiries %}
+				<tr>
+					<td>{{ inquiry.inquiry_id }}</td>
+					<td>{{ inquiry.contact.company_name }}</td>
+					<td>{{ inquiry.contact.name }}</td>
+					<td>{{ inquiry.service_interest }}</td>
+					<td>{{ inquiry.submission_date }}</td>
+					<td>{{ inquiry.latest_recommendation|default:"Not analyzed" }}</td>
+					<td><a class="btn btn-primary" href="{% url 'lead_inquiry_details' inquiry.inquiry_id %}">View Details</a></td>
+				</tr>
+				{% empty %}
+				<tr>
+					<td colspan="7">No Inquiries found</td>
+				</tr>
+				{% endfor %}
+			</tbody>
+		</table>
+	</div>
+</div>
+
+
 {% endblock %}
