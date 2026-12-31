@@ -43,6 +43,11 @@
                 LINKS
             </button>
         </div>
+		{% for message in messages %}
+			<div class="alert alert-danger">
+				{{ message }}
+			</div>
+		{% endfor %}
         {% block content %} {% endblock %}
     </body>
 </html>

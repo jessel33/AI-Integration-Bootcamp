@@ -889,14 +889,6 @@ Your `{% empty %}` implementation is absolutely correct.
 The `colspan="7"` spans all seven columns when no inquiries exist. That's
 exactly what we want.
 
-I caught just one small HTML typo:
-
-```html
-<h2 class="navbar-brand fw-bold display-2">Creation Menu</h3>
-```
-
-The closing tag should be `</h2>`.
-
 ## **Dashboard checkpoint**
 
 - ✅ Display all lead inquiries

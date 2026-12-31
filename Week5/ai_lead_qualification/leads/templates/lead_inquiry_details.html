@@ -25,6 +25,14 @@
         <p>Timeframe: {{ inquiry.implementation_timeframe }}</p>
     </div>
 </div>
+
+<div class="container mt-3">
+    <form action="{% url 'analyze_lead' inquiry.inquiry_id %}" method="POST">
+        {% csrf_token %}
+        <button class="btn btn-primary" type="submit">Analyze Lead</button>
+    </form>
+</div>
+
 <div class="card mt-3">
     <div class="card-body">
         {% for analysis in analyses %}
